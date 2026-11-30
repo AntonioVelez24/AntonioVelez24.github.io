@@ -1,15 +1,225 @@
-.about-me {
-    text-align: center;
-    background-color: #002d02;
-    color: white;
-    padding: 20px;
-    border-radius: 10px;
-    margin: 20px auto;
-    max-width: 600px;
-  }
-  
-  .about-me-image {
-    width: 150px;
-    height: 150px;
-    margin-bottom: 15px;
-  }
+.portfolio,
+.portfolio-header,
+.portfolio-footer {
+    --paper: #101820;
+    --panel: #1b2936;
+    --line: #344754;
+    --ink: #f2f6f8;
+    --muted: #b7c7d3;
+    --accent: #c2f479;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+}
+
+.portfolio-wrap {
+    width: min(1100px, calc(100% - 2.5rem));
+    margin-inline: auto;
+}
+
+.portfolio-header,
+.portfolio-footer {
+    border-block: 1px solid var(--line);
+}
+
+.portfolio-nav,
+.portfolio-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.5rem;
+}
+
+.portfolio-nav {
+    justify-content: space-between;
+    padding-block: 1.1rem;
+}
+
+.portfolio-nav a,
+.portfolio a,
+.portfolio-footer a {
+    color: var(--accent);
+    text-underline-offset: .25em;
+}
+
+.portfolio-nav .portfolio-brand {
+    color: var(--ink);
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.portfolio-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 5rem);
+    padding-block: clamp(3rem, 9vw, 7rem);
+}
+
+.portfolio h1 {
+    max-width: 12ch;
+    font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -.055em;
+    overflow-wrap: anywhere;
+}
+
+.portfolio h2,
+.portfolio-footer h2 {
+    font-size: clamp(1.75rem, 4vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -.04em;
+    text-transform: none;
+}
+
+.portfolio h3 {
+    font-size: 1.25rem;
+    text-transform: none;
+}
+
+.portfolio-label {
+    color: var(--accent);
+    font-weight: 650;
+}
+
+.portfolio-intro {
+    max-width: 58ch;
+    color: var(--muted);
+    font-size: 1.15rem;
+    line-height: 1.65;
+    margin-block: 1.25rem 1.75rem;
+}
+
+.portfolio .portfolio-button {
+    display: inline-block;
+    padding: .75rem 1rem;
+    border-radius: .45rem;
+    background: var(--accent);
+    color: #151f12;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.portfolio-button:hover {
+    filter: brightness(1.12);
+}
+
+.portfolio :focus-visible,
+.portfolio-header :focus-visible,
+.portfolio-footer :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+.portfolio-portrait {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+}
+
+.portfolio-section {
+    padding-block: 2.75rem;
+    border-top: 1px solid var(--line);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.portfolio .portfolio-card {
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    overflow: hidden;
+    background: var(--panel);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.portfolio .portfolio-card:hover {
+    border-color: var(--accent);
+}
+
+.portfolio-cover {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 2.4;
+    background: linear-gradient(145deg, #233b54, #111c29);
+    color: #e1f4ff;
+    font-size: clamp(1.4rem, 4vw, 2.8rem);
+    font-weight: 800;
+}
+
+.portfolio-cover--construct {
+    background: radial-gradient(ellipse, #3a4968, #171729 75%);
+}
+
+.portfolio-cover img {
+    width: min(30%, 110px);
+    max-height: 125px;
+    object-fit: contain;
+}
+
+.portfolio-card-body {
+    padding: 1.4rem;
+}
+
+.portfolio-card-body p:not(.portfolio-label),
+.portfolio-project-list span {
+    color: var(--muted);
+}
+
+.portfolio-card-action {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+
+.portfolio-other-title {
+    margin-top: 2.5rem;
+}
+
+.portfolio-project-list {
+    padding: 0;
+    list-style: none;
+}
+
+.portfolio-project-list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    padding-block: .75rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.portfolio-detail {
+    min-height: 60vh;
+}
+
+.portfolio-detail .portfolio-label {
+    margin-top: 2rem;
+}
+
+.portfolio-detail h1 {
+    max-width: 18ch;
+}
+
+.portfolio-footer {
+    padding-block: 2.5rem;
+}
+
+@media (max-width: 680px) {
+    .portfolio-hero,
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-portrait {
+        max-width: 240px;
+    }
+}
