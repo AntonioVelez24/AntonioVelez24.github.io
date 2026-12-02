@@ -223,3 +223,39 @@
         max-width: 240px;
     }
 }
+
+.portfolio-project-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: .75rem;
+}
+
+.portfolio-cover img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+}
+
+.portfolio-cover--construct img {
+    width: min(30%, 110px);
+    height: auto;
+    object-fit: contain;
+}
+
+.portfolio-project-video {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 1.5rem;
+    border-radius: .75rem;
+}
+
+.portfolio-project-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}

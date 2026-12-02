@@ -4,15 +4,13 @@ import { projects } from '../projects'
 import '../Home.css'
 
 export default function Home() {
-    const featured = projects.slice(0, 2)
-
     return (
         <main className="portfolio">
             <section className="portfolio-hero portfolio-wrap">
                 <div>
                     <p className="portfolio-label">Fabricio Antonio Velez Bazán</p>
                     <h1>Desarrollador de videojuegos</h1>
-                    <p className="portfolio-intro">Prototipos en Unity y Construct 2, con demos que puedes explorar desde el navegador.</p>
+                    <p className="portfolio-intro">Explora mis proyectos de videojuegos y juega el prototipo espacial en tu navegador.</p>
                     <a className="portfolio-button" href="#proyectos">Ver proyectos</a>
                 </div>
                 <img className="portfolio-portrait" src={portrait} alt="Avatar de una lechuga con gafas de sol" />
@@ -21,10 +19,10 @@ export default function Home() {
             <section className="portfolio-wrap portfolio-section" id="proyectos">
                 <h2>Proyectos destacados</h2>
                 <div className="portfolio-grid">
-                    {featured.map((project) => (
+                    {projects.map((project) => (
                         <Link className="portfolio-card" key={project.slug} to={`/proyectos/${project.slug}`}>
                             <div className={`portfolio-cover portfolio-cover--${project.slug}`} aria-hidden="true">
-                                {'image' in project ? <img src={project.image} alt="" loading="lazy" /> : <span>React + Unity</span>}
+                                {project.images[0] && <img src={project.images[0].src} alt="" loading="lazy" />}
                             </div>
                             <div className="portfolio-card-body">
                                 <p className="portfolio-label">{project.engine}</p>
@@ -35,15 +33,6 @@ export default function Home() {
                         </Link>
                     ))}
                 </div>
-                <h3 className="portfolio-other-title">Más prototipos</h3>
-                <ul className="portfolio-project-list">
-                    {projects.slice(2).map((project) => (
-                        <li key={project.slug}>
-                            <Link to={`/proyectos/${project.slug}`}>{project.title}</Link>
-                            <span>{project.engine}</span>
-                        </li>
-                    ))}
-                </ul>
             </section>
 
             <section className="portfolio-wrap portfolio-section" id="sobre-mi">
